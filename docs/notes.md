@@ -1,0 +1,6 @@
+- **Pourquoi copie-t-on `coutUnitaire` dans la ligne de vente au lieu de le lire dans le produit au moment du rapport ?**
+  On le copie pour figer le coût d'achat historique au moment exact de la transaction. Si on le lisait dynamiquement dans la fiche produit au moment du rapport, les futurs réapprovisionnements à des prix différents modifieraient rétroactivement et fausseraient les marges des ventes passées.
+- **Qu'est-ce qui se passe, étape par étape, si je vends 2 Twix et 5 Autre Produit alors qu'il ne reste que 2 Autre Produit ?**
+  Grâce à l'atomicité de la vente (le principe du « tout ou rien »), le système analyse l'ensemble du panier avant d'agir. Il constate que le stock d'« Autre Produit » est insuffisant (5 demandés pour 2 disponibles). Par conséquent, il refuse entièrement la transaction : aucun stock n'est décrémenté (le stock de Twix ne bouge pas) et aucun mouvement de stock n'est créé.
+- **Pourquoi une annulation ajoute-t-elle un mouvement au lieu de supprimer la vente ?**
+  Ajouter un mouvement de stock spécifique (de type `ANNULATION_VENTE`) plutôt que d'effacer la ligne garantit la traçabilité et l'intégrité de l'historique d'audit. Cela permet de rétablir proprement le stock en rayonnages tout en conservant la trace indélébile de la transaction initiale pour les contrôles comptables.
