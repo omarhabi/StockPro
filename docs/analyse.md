@@ -5,7 +5,7 @@
 - **Contexte :** Une boutique gère son stock sur papier.
 - **Problème :** Elle ne sait pas en temps réel ce qui reste en rayon, découvre les ruptures trop tard et ne connaît pas sa marge réelle.
 - **Objectif :** Une application qui permet de gérer les produits, d'enregistrer les ventes et les approvisionnements, d'alerter en cas de seuil de rupture atteint, et de calculer la marge réelle.
-- **Acteurs :** Gérant (accès complet au système) et vendeur (consultation de stock et vente).
+- **Acteurs :** Gérant (accès complet au système) et vendeur (consultation des alertes et vente).
 - **Périmètre V1 :** Produit, fournisseur, approvisionnement, vente, annulation, alerte, rapport. En V1, il n’y a ni compte ni rôle appliqué par le code. Gérant et vendeur décrivent seulement qui utilise quelles fonctionnalités. Les rôles et l’authentification sont prévus en V2.
 - **Hors V1 :** Authentification, multi-boutique, paiement en ligne.
 
@@ -13,7 +13,7 @@
 
 ### US01 : Gérer les produits
 
-_En tant que utilisateur, je veux ajouter, modifier ou désactiver/réactiver un produit afin de garder mon catalogue à jour._
+_En tant qu'utilisateur, je veux ajouter, modifier ou désactiver/réactiver un produit afin de garder mon catalogue à jour._
 
 #### Critères d'acceptation :
 
@@ -91,12 +91,30 @@ _En tant qu'utilisateur, je veux consulter le chiffre d'affaires et la marge sur
 
 1. **Succès et calcul chiffré :** Étant donné une période donnée comportant trois ventes :
 
-- Vente 1 (US03) : (coût Twix : 1200 F, coût Autre Produit : 1000 F). Vérifie : (2000 − 1200) × 2 + (1500 − 1000) × 3 = 1600 + 1500 = 3100 F,
+- Vente 1 (US03) : (coût Twix : 1200 F, coût Autre Produit : 1000 F) : (2000 − 1200) × 2 + (1500 − 1000) × 3 = 1600 + 1500 = 3100 F,
 - Vente 2 : CA de 4000 F et marge de 1600 F,
 - Vente 3 (annulée) : CA de 2000 F,
   Le système calcule et affiche un chiffre d'affaires total de **12500 F** (8500 + 4000) et une marge cumulée de **4600 F** (3100 + 1600). La vente annulée est totalement exclue des totaux.
 
 2. **Exclusion des ventes annulées :** Une vente dont le statut est `ANNULEE` est exclue du calcul du chiffre d'affaires et de la marge totale.
+
+### US08 : Consulter le stock
+
+_En tant qu'utilisateur, je veux consulter la liste des produits actifs avec leur niveau de stock, afin de savoir immédiatement si les articles sont disponibles à la vente ou nécessitent un réapprovisionnement._
+
+#### Critères d'acceptation :
+
+1. **Affichage du stock pour un produit actifet gestion du stock nul :**
+   Étant donné un produit actif dont le stock est épuisé (ex: stock à 0), quand l'utilisateur consulte la liste des stocks, alors le produit s'affiche explicitement avec la valeur 0 pour indiquer clairement sa rupture.
+
+2. **Mise à jour dynamique après annulation :**
+   Étant donné un produit dont la vente de 3 unités a fait passer le stock à 5, quand une vente de 3 unités de ce produit est annulée, alors le mouvement d'annulation met à jour le solde et la consultation doit afficher un stock actualisé de 8 unités.
+
+3. **Exclusion des produits désactivés (Produit désactivé) :**
+   Étant donné un catalogue contenant des produits actifs et des produits désactivés, quand l'utilisateur consulte la liste générale des stocks, alors seuls les produits ayant un statut actif apparaissent dans la liste ; les produits désactivés sont masqués. (Décision : le stock d'un produit désactivé n'est pas consultable en V1, même s'il lui reste un stock physique).
+
+4. **Gestion de la liste vide :**
+   Étant donné un catalogue qui ne contient aucun produit actif, quand l'utilisateur consulte la liste des stocks, alors un message indique clairement qu'aucun produit n'est disponible.
 
 ## Règles métier
 
@@ -114,7 +132,7 @@ _En tant qu'utilisateur, je veux consulter le chiffre d'affaires et la marge sur
 
 - **Règle d'ancienneté d'annulation (V1) :** Pour la V1, l'annulation d'une vente est autorisée sans limite de temps.
 - **Coût de revient (V1) :** Le coût retenu est le dernier prix d'achat. À chaque vente, il est copié dans la ligne de vente (`coutUnitaire`) à côté du prix de vente (`prixUnitaire`).
-  Marge = (prixUnitaire - coutUnitaire) * quantité. Ces valeurs ne changent jamais après la vente. *Limite connue :\* approximation quand plusieurs lots coexistent ; le CUMP est prévu en V2.
+  Marge = (prixUnitaire - coutUnitaire) \* quantité. Ces valeurs ne changent jamais après la vente. Limite connue : approximation quand plusieurs lots coexistent ; le CUMP est prévu en V2.
 
 ## Prévu en V2
 
@@ -133,3 +151,4 @@ _En tant qu'utilisateur, je veux consulter le chiffre d'affaires et la marge sur
 | **US05** | Alerte de rupture                | Validé |
 | **US06** | Gérer les fournisseurs           | Validé |
 | **US07** | Rapports de vente                | Validé |
+| **US08** | Consulter le stock               | Validé |
