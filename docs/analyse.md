@@ -5,7 +5,7 @@
 - **Contexte :** Une boutique gère son stock sur papier.
 - **Problème :** Elle ne sait pas en temps réel ce qui reste en rayon, découvre les ruptures trop tard et ne connaît pas sa marge réelle.
 - **Objectif :** Une application qui permet de gérer les produits, d'enregistrer les ventes et les approvisionnements, d'alerter en cas de seuil de rupture atteint, et de calculer la marge réelle.
-- **Acteurs :** Gérant (accès complet au système) et vendeur (consultation des alertes et vente).
+- **Acteurs :** Gérant (accès complet au système) et vendeur (consultation des alertes, consulter le stock et vente).
 - **Périmètre V1 :** Produit, fournisseur, approvisionnement, vente, annulation, alerte, rapport. En V1, il n’y a ni compte ni rôle appliqué par le code. Gérant et vendeur décrivent seulement qui utilise quelles fonctionnalités. Les rôles et l’authentification sont prévus en V2.
 - **Hors V1 :** Authentification, multi-boutique, paiement en ligne.
 
