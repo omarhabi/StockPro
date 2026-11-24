@@ -30,7 +30,7 @@ _En tant qu'utilisateur, je veux enregistrer un approvisionnement afin d'augment
 
 #### Critères d'acceptation :
 
-1. **Succès et mouvement :** Étant donné un produit « Sucre » (stock : 10, dernier prix d'achat : 400 F), quand l'utilisateur enregistre un approvisionnement valide de 50 unités au prix de 450 F, alors le stock passe à 60, le dernier prix d'achat passe à 450 F, et un mouvement de stock de type **ENTRÉE** est créé en consignant la quantité, le prix et la date.
+1. **Succès et mouvement** : Étant donné un produit « Sucre » (stock : 10, dernier prix d’achat : 400 F), quand l’utilisateur enregistre un approvisionnement valide de 50 unités au prix de 450 F, alors le stock passe à 60, le dernier prix d’achat passe à 450 F, et un mouvement de type ENTRÉE (quantité : 50, date de l’enregistrement) est créé, lié à la ligne d’approvisionnement qui porte le prix de 450 F.
 2. **Refus (Quantité invalide) :** Si la quantité approvisionnée est inférieure ou égale à 0, l'approvisionnement est refusé avec un message d'erreur et le stock reste inchangé.
 3. **Refus (Fournisseur inexistant) :** Si l'identifiant du fournisseur indiqué n'existe pas, l'approvisionnement est refusé avec le message : « Le fournisseur est inexistant ».
 4. **Refus (Prix d'achat invalide) :** Si le prix d'achat est inférieur ou égal à 0, l'approvisionnement est refusé avec le message : « Le prix d'achat doit être supérieur à 0 ».
@@ -91,10 +91,10 @@ _En tant qu'utilisateur, je veux consulter le chiffre d'affaires et la marge sur
 
 1. **Succès et calcul chiffré :** Étant donné une période donnée comportant trois ventes :
 
-- Vente 1 (US03) : (coût Twix : 1200 F, coût Autre Produit : 1000 F) : (2000 − 1200) × 2 + (1500 − 1000) × 3 = 1600 + 1500 = 3100 F,
+- Vente 1 (US03) : (coût Twix : 1200 F, coût Autre Produit : 1000 F) : CA = (2000 − 1200) × 2 + (1500 − 1000) × 3 = 1600 + 1500 = 3100 F,
 - Vente 2 : CA de 4000 F et marge de 1600 F,
 - Vente 3 (annulée) : CA de 2000 F,
-  Le système calcule et affiche un chiffre d'affaires total de **12500 F** (8500 + 4000) et une marge cumulée de **4600 F** (3100 + 1600). La vente annulée est totalement exclue des totaux.
+  Le système calcule et affiche un chiffre d'affaires total de **12500 F** (8500 + 4000) et une marge cumulée de **4700 F** (3100 + 1600). La vente annulée est totalement exclue des totaux.
 
 2. **Exclusion des ventes annulées :** Une vente dont le statut est `ANNULEE` est exclue du calcul du chiffre d'affaires et de la marge totale.
 
@@ -139,6 +139,7 @@ _En tant qu'utilisateur, je veux consulter la liste des produits actifs avec leu
 - **Restriction de rôle et authentification :** Étant donné un utilisateur connecté avec le rôle vendeur, quand il tente d'ajouter ou de modifier un produit, alors l'action est refusée avec le message : « Vous n'êtes pas autorisé à effectuer cette action ».
 - **Méthode CUMP :** Introduction du Coût Unitaire Moyen Pondéré pour la valorisation et le calcul analytique de la marge en multi-lots.
 - **Rapports avancés :** Analyse détaillée des produits les plus vendus.
+- **Catégories :** La gestion des catégories est exclue du périmètre V1 pour garder un modèle simple et sera ajoutée en V2.
 
 ## Tableau de suivi de la Phase 1
 
