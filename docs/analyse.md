@@ -22,8 +22,8 @@ _En tant qu'utilisateur, je veux ajouter, modifier ou désactiver/réactiver un 
 3. **Seuil d'alerte à zéro (Autorisé) :** Étant donné un produit de seuil 0 et de stock 3, il n'apparaît pas dans les alertes. Quand son stock passe à 0, il apparaît.
 4. **Masquage d'interface (Produit désactivé) :** Si un produit possède un statut désactivé, il est automatiquement masqué des listes de sélection pour les nouvelles ventes afin d'éviter toute erreur opérationnelle (le refus strict au niveau du traitement s'applique également).
 5. **Désactivation et intégrité :** Étant donné un produit actif, quand je le désactive, alors son statut passe à désactivé et son stock ainsi que son historique restent inchangés.
-6. **Refus de suppression :** Un produit ayant déjà fait l'objet d'au moins une vente ne peut pas être supprimé physiquement de la base de données.
-
+6. **Refus de suppression :** Un produit n'est jamais supprimé physiquement, quel que soit son historique (ventes, approvisionnements ou mouvements de stock) ; seule sa désactivation est possible afin de préserver l'intégrité référentielle.
+7. **Réactivation :** Étant donné un produit désactivé, quand l'utilisateur le réactive, alors son statut redevient actif et il redevient disponible pour les ventes et la consultation des stocks.
 ### US02 : Enregistrer un approvisionnement
 
 _En tant qu'utilisateur, je veux enregistrer un approvisionnement afin d'augmenter mon stock et d'actualiser le dernier prix d'achat._
