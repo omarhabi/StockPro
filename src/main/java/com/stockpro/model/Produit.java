@@ -79,6 +79,10 @@ public class Produit {
         this.actif = false;
     }
 
+    public void activer() {
+        this.actif = true;
+    }
+
     private void validerId(int id) {
         if (id <= 0) {
             throw new IllegalArgumentException("L'identifiant du produit doit être supérieur à zéro.");

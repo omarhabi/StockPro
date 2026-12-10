@@ -88,6 +88,16 @@ public class ProduitTest {
     }
 
     @Test
+    void reactivationProduit() {
+        Produit produit = new Produit("Chocolat Twix", 2000, 8);
+        produit.desactiver();
+        assertFalse(produit.isActif());
+
+        produit.activer();
+        assertTrue(produit.isActif());
+    }
+
+    @Test
     void succesModificationAttributProduit() {
         Produit produit = new Produit("Chocolat Twix", 2000, 8);
         produit.setNom("Biscuit Oreo");
