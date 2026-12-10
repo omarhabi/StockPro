@@ -13,3 +13,7 @@ Les quantités d'un même produit sont cumulées avant le contrôle du stock. 4.
     Calcul du stock et annulation d'une vente : Le stock est calculé à partir des mouvements enregistrés (ENTREE + ANNULATION_VENTE - SORTIE), et l'annulation d'une vente passe son statut à ANNULEE tout en créant des mouvements ANNULATION_VENTE qui réintègrent le stock sans supprimer l'historique ni compter la vente dans le chiffre d'affaires ou la marge.
 
     Où commence la transaction : La transaction commence dans VenteService au début de l'exécution du cas d'usage afin d'encadrer toutes les vérifications et écritures jusqu'au commit final ou au rollback en cas d'erreur.
+
+Exception: Utilisation d'exception métier pour centraliser les violations de règles métier/domaines tout en restant non vérifiée, elle étend RuntimeException. Elle distingue une règle métier violée d’un bug du programme.
+
+L'id est générer en mémoire par le dépôt avec un simple compteur, Puis avec la base de donnée

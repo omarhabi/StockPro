@@ -18,7 +18,7 @@ _En tant qu'utilisateur, je veux ajouter, modifier ou désactiver/réactiver un 
 #### Critères d'acceptation :
 
 1. **Succès (Ajout) :** Étant donné un utilisateur, quand il ajoute « Chocolat Twix » (prix : 2000 F, seuil : 8), alors le produit est créé avec un stock à 0 et un statut actif.
-2. **Refus (Valeurs invalides) :** Étant donné un utilisateur, quand il ajoute ou modifie un produit avec un prix inférieur ou égal à 0 ou un seuil négatif, alors l'action est refusée avec le message : « Le prix doit être supérieur à 0 et le seuil ne peut pas être négatif. »
+2. **Refus (Valeurs invalides) :** Étant donné un utilisateur, quand il ajoute ou modifie un produit avec un nom vide, un prix inférieur ou égal à 0 ou un seuil négatif, alors l'action est refusée avec le message correspondant : « Le nom du produit ne peut pas être vide. », « Le prix doit être supérieur à 0. » ou « Le seuil ne peut pas être négatif. »
 3. **Seuil d'alerte à zéro (Autorisé) :** Étant donné un produit de seuil 0 et de stock 3, il n'apparaît pas dans les alertes. Quand son stock passe à 0, il apparaît.
 4. **Masquage d'interface (Produit désactivé) :** Si un produit possède un statut désactivé, il est automatiquement masqué des listes de sélection pour les nouvelles ventes afin d'éviter toute erreur opérationnelle (le refus strict au niveau du traitement s'applique également).
 5. **Désactivation et intégrité :** Étant donné un produit actif, quand je le désactive, alors son statut passe à désactivé et son stock ainsi que son historique restent inchangés.
