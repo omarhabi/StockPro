@@ -16,4 +16,6 @@ Les quantités d'un même produit sont cumulées avant le contrôle du stock. 4.
 
 Exception: Utilisation d'exception métier pour centraliser les violations de règles métier/domaines tout en restant non vérifiée, elle étend RuntimeException. Elle distingue une règle métier violée d’un bug du programme.
 
-L'id est générer en mémoire par le dépôt avec un simple compteur, Puis avec la base de donnée
+L'id est générer en mémoire par le dépôt avec un simple compteur, Puis avec la base de donnée.
+
+d'abord faire la sauvegarde en memoire d'abord ensuite passer au JDBC et aussi pour faciliter les tests sur le service qu'on utilise l'interface qui est une sorte de contrat que toute classe l'implementant doit respecter, ici la sauvegarde memoire et de la base en commun les meme methodes
