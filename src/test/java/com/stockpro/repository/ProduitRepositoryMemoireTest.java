@@ -34,4 +34,12 @@ public class ProduitRepositoryMemoireTest {
         assertEquals(1, premier.getId());
         assertEquals(2, deuxieme.getId());
     }
+
+    @Test
+    void findByIdInconnuRenvoieOptionalVide() {
+        ProduitRepository repository = new ProduitRepositoryMemoire();
+        Optional<Produit> retrouve = repository.findById(99);
+
+        assertTrue(retrouve.isEmpty());
+    }
 }
