@@ -23,4 +23,15 @@ public class ProduitRepositoryMemoireTest {
         assertEquals("Chocolat Twix", retrouve.get().getNom());
     }
 
+    @Test
+    void deuxProduitsNeufsRecoiventLesIdsUnEtDeux() {
+        ProduitRepository repository = new ProduitRepositoryMemoire();
+        Produit premier = new Produit("Eau minérale", 500, 5);
+        Produit deuxieme = new Produit("Chocolat Twix", 2000, 8);
+        repository.save(premier);
+        repository.save(deuxieme);
+
+        assertEquals(1, premier.getId());
+        assertEquals(2, deuxieme.getId());
+    }
 }
