@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-public class ProduitRepositoryMemoire implements ProduitRepository{
+public class ProduitRepositoryMemoire implements ProduitRepository {
     private final Map<Integer, Produit> produits = new HashMap<>();
     private int prochainId = 1;
 
@@ -17,6 +17,8 @@ public class ProduitRepositoryMemoire implements ProduitRepository{
             int idAttribue = prochainId++;
             produit.setId(idAttribue);
             produits.put(idAttribue, produit);
+        } else {
+            produits.put(produit.getId(), produit);
         }
         return produit;
     }

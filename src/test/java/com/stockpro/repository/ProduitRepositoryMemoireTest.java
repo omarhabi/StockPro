@@ -42,4 +42,22 @@ public class ProduitRepositoryMemoireTest {
 
         assertTrue(retrouve.isEmpty());
     }
+
+    @Test
+    void saveProduitDejaEnregistreMetAJourEntreeExistante() {
+        ProduitRepository repository = new ProduitRepositoryMemoire();
+        Produit produitA = new Produit("Chocolat Twix", 2000, 8);
+        repository.save(produitA);
+
+        Produit produitB = new Produit("Chocolat Twix", 2500, 8);
+        // produit 1 modifié, tel que le renverrait une base
+        produitB.setId(1);
+        Produit misAJour = repository.save(produitB);
+
+        Optional<Produit> retrouve = repository.findById(1);
+        assertEquals(1, misAJour.getId());
+        assertTrue(retrouve.isPresent());
+        assertEquals(2500, retrouve.get().getPrixVente());
+        assertTrue(repository.findById(2).isEmpty());
+    }
 }
