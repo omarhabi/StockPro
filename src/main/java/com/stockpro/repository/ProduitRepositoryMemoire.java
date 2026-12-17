@@ -18,6 +18,9 @@ public class ProduitRepositoryMemoire implements ProduitRepository {
             produit.setId(idAttribue);
             produits.put(idAttribue, produit);
         } else {
+            if (!produits.containsKey(produit.getId())) {
+                throw new IllegalArgumentException("Produit inconnu de ce dépôt.");
+            }
             produits.put(produit.getId(), produit);
         }
         return produit;

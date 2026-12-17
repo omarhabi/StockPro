@@ -1,12 +1,11 @@
 package com.stockpro.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import com.stockpro.model.Produit;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 public class ProduitRepositoryMemoireTest {
 
@@ -59,5 +58,15 @@ public class ProduitRepositoryMemoireTest {
         assertTrue(retrouve.isPresent());
         assertEquals(2500, retrouve.get().getPrixVente());
         assertTrue(repository.findById(2).isEmpty());
+    }
+
+    @Test
+    void saveProduitAvecIdInconnu() {
+        ProduitRepository repository = new ProduitRepositoryMemoire();
+        Produit produit = new Produit("Chocolat Twix", 2000, 8);
+        produit.setId(99);
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> repository.save(produit));
+        assertEquals("Produit inconnu de ce dépôt.", exception.getMessage());
+        assertTrue(repository.findById(99).isEmpty());
     }
 }
